@@ -109,7 +109,7 @@ export default function AppShell({ role, children }) {
     ;(async () => {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return router.replace('/login')
-      const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+      const { data } = await supabase.from('profiles').select('id, role, nama, email, no_hp').eq('id', user.id).single()
       if (!data || data.role !== role) return router.replace('/login')
       setProfile(data)
     })()
